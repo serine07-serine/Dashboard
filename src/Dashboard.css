@@ -1,0 +1,870 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, Helvetica, sans-serif;
+}
+
+/* Neutralizes leftover Vite/CRA template styles (max-width, centering, padding) */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  text-align: left;
+}
+
+/* The page scrollbar belongs to <html>, which sits outside .dashboard,
+   so it needs its own background and plain (non-variable) scrollbar colors. */
+html:has(.dashboard.dark) {
+  background: #0b090c;
+  scrollbar-color: #353036 #0b090c;
+}
+
+html:has(.dashboard.light) {
+  background: #f1edf2;
+  scrollbar-color: #e0d5e2 #f1edf2;
+}
+
+/* ===== DARK THEME ===== */
+.dashboard.dark {
+  --background: #100b18;
+  --panel: #191222;
+  --main-bg: #1c1428;
+  --card: #251a33;
+
+  --text: #f5f1f5;
+  --muted: #b5a8c2;
+  --border: #40304f;
+
+  --accent: #c17ab9;
+  --accent-soft: #684568;
+  --accent-dark: #a05b9b;
+  --hover: #30213e;
+}
+
+
+/* ===== LIGHT THEME ===== */
+.dashboard.light {
+  --background: #f1edf2;
+  --panel: #fefefe;
+  --main-bg: #f1f0f2;
+  --card: #fffefe;
+
+  --text: #29232c;
+  --muted: #575059;
+  --border: #e0d5e2;
+
+  --accent: #985c9b;
+  --accent-dark: #77417c;
+  --accent-soft: #e1d8e2;
+  --hover: #f2e8f4;
+}
+
+/* ===== OUTER FRAME ===== */
+.dashboard {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 30px 30px;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse at 15% 50%,
+      #28172b 0%,
+      transparent 42%
+    ),
+    var(--background);
+  color: var(--text);
+  transition: background 0.35s, color 0.35s;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 4px;
+}
+
+/* ===== HEADER ACTIONS ===== */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.icon-btn,
+.profile-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.icon-btn svg {
+  display: block;
+}
+
+.icon-btn:hover,
+.profile-btn:hover {
+  background: var(--hover);
+  border-color: var(--accent);
+}
+
+.profile-btn {
+  overflow: hidden;
+}
+
+.profile-btn img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* ===== DASHBOARD BODY =====
+   Grid layout (no DOM changes needed):
+   [ sidebar | main-content   ]
+   [ sidebar | chart-panel    ]
+   [ sidebar | recent-orders  ]
+*/
+.dashboard-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-content: start;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.main-content,
+.chart-panel,
+.recent-orders {
+  min-width: 0;
+}
+
+/* ===== SHARED PANEL LOOK ===== */
+.sidebar,
+.main-content,
+.chart-panel {
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px #00000026;
+  min-width: 0;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: stretch;
+  padding: 28px 16px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.sidebar h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 36px;
+  padding: 0 12px;
+  color: var(--text);
+ 
+}
+
+/* Vertical menu on desktop */
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+/* The links in Dashboard.jsx are <a> elements, so the item styling
+   must target "a" (it used to target "p", which doesn't exist in the nav) */
+.sidebar nav a {
+  display: block;
+  width: 100%;
+  padding: 13px 16px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.sidebar nav a:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+
+.sidebar nav a.active {
+  color: var(--text);
+  background: var(--hover);
+  border-color: var(--border);
+}
+
+/* ===== MAIN AREA ===== */
+.main-content {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 28px;
+  background: var(--main-bg);
+  transition: background 0.35s;
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+}
+
+/* ===== HEADER ===== */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.main-content h1 {
+  color: var(--text);
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 400;
+  letter-spacing: -0.3px;
+}
+
+.main-content h2 {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.main-content p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ===== CARD GRID: fills available width ===== */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* ===== CARDS ===== */
+.card {
+  width: 100%;
+  min-width: 0;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  box-shadow: 0 6px 18px #00000012;
+  transition:
+    border-color 0.25s,
+    background 0.35s,
+    transform 0.25s;
+}
+
+.card:hover {
+  border-color: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+.card h2 {
+  margin-bottom: 18px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.card .stat-value {
+  color: var(--text);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* Cards with className="card wide" span the full row */
+.card.wide {
+  grid-column: 1 / -1;
+}
+
+/* ===== CHART PANEL (DashboardChart) ===== */
+.chart-panel {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 24px 28px 20px;
+  background: var(--main-bg);
+  overflow: hidden;
+  transition: background 0.35s;
+}
+
+.chart-panel h2 {
+  margin-bottom: 18px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.chart-area {
+  width: 100%;
+  min-width: 0;
+  height: clamp(240px, 34vh, 340px);
+}
+
+/* ===== THEME BUTTON ===== */
+.theme-toggle {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+
+/* ===== INPUTS ===== */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+/* ===== LINKS ===== */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ===== RECENT ORDERS =====
+   Lives in .dashboard-body (a grid): column 2, row 3,
+   directly under the chart and the same width.
+   Must stay ABOVE the media queries so they can override it. */
+.recent-orders {
+  grid-column: 2;
+  grid-row: 3;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--main-bg);
+  box-shadow: 0 10px 30px #00000026;
+  transition: background 0.35s;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.orders-header h2 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.orders-header span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* The wrapper scrolls, so the page itself never overflows */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.recent-orders table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.recent-orders th,
+.recent-orders td {
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.recent-orders th {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.recent-orders td {
+  color: var(--text);
+}
+
+.recent-orders td:first-child {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.recent-orders th.amount,
+.recent-orders td.amount {
+  text-align: right;
+}
+
+.recent-orders tbody tr {
+  transition: background 0.2s;
+}
+
+.recent-orders tbody tr:hover {
+  background: var(--hover);
+}
+
+.recent-orders tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* "No orders found." row */
+.recent-orders td.no-results {
+  padding: 28px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ===== ORDER STATUS BADGES ===== */
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-badge.delivered {
+  background: #183d2b;
+  color: #7ce6a5;
+}
+
+.status-badge.pending {
+  background: #44351a;
+  color: #f5cb70;
+}
+
+.status-badge.cancelled {
+  background: #442329;
+  color: #ff929b;
+}
+
+.dashboard.light .status-badge.delivered {
+  background: #dcf5e6;
+  color: #1f7a45;
+}
+
+.dashboard.light .status-badge.pending {
+  background: #fbefd0;
+  color: #8a6414;
+}
+
+.dashboard.light .status-badge.cancelled {
+  background: #fbdfe2;
+  color: #b03a46;
+}
+
+/* ===== SCROLLBARS (inside the dashboard, where the variables exist) ===== */
+.table-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1000px) {
+  .dashboard {
+    padding: 0 16px 16px;
+  }
+
+  .dashboard-body {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .sidebar {
+    padding: 22px 12px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .chart-panel {
+    padding: 20px;
+  }
+
+  .recent-orders {
+    padding: 20px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 650px) {
+  .dashboard {
+    padding: 0 10px 10px;
+  }
+
+  .dashboard-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 12px;
+  }
+
+  .sidebar,
+  .main-content,
+  .chart-panel,
+  .recent-orders {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .sidebar {
+    padding: 16px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 14px;
+    padding: 0 4px;
+  }
+
+  /* Compact wrapping row of menu items on phones */
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .sidebar nav a {
+    width: auto;
+    padding: 9px 12px;
+  }
+
+  .top-bar {
+    min-height: 64px;
+  }
+
+  .main-content {
+    padding: 14px;
+  }
+
+  .chart-panel {
+    padding: 16px;
+  }
+
+  .recent-orders {
+    padding: 16px;
+  }
+
+  .chart-area {
+    height: 240px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .card.wide {
+    grid-column: auto;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .search-container {
+    flex: 1 1 120px;
+    width: auto;
+    min-width: 100px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.search-container {
+  position: relative;
+  width: 180px;
+  min-width: 0;
+  flex: 0 1 180px;
+}
+
+.search-container .search-input {
+  display: block;
+  width: 100%;
+  height: 40px;
+  padding: 10px 38px 10px 12px;
+  margin: 0;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.search-container .search-icon {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.search-container .search-icon:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.search-container .search-icon ion-icon {
+  display: block;
+  font-size: 18px;
+  pointer-events: none;
+}
+.add-order{
+  margin-left: 190px;
+  border-radius: 50px;
+  padding: 10px;
+  font-size:14px;
+  border: #28172b;
+  background-color: #77417c;
+  color: #f5f1f5;
+  cursor: pointer;
+}
+.add-order:hover{
+  background-color: #910787;
+}
+/* Dark overlay behind the form */
+.add-new-order {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* The form popup */
+.new-order {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--panel);
+  color: var(--text);
+
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Form title */
+.new-order h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* Input fields */
+.new-order input {
+  width: 100%;
+  padding: 13px 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.new-order input:focus {
+  border-color: var(--accent);
+}
+
+.new-order input::placeholder {
+  color: var(--muted);
+}
+
+/* Close button */
+.new-order .close-btn {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+
+  border: none;
+  background: transparent;
+  color: var(--muted);
+
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.new-order .close-btn:hover {
+  color: var(--text);
+}
+
+/* Confirm button */
+.new-order .confirm-order {
+  padding: 13px;
+  margin-top: 5px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--accent);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.new-order .confirm-order:hover {
+  background: var(--accent-dark);
+}
+
+/* Small screens */
+@media (max-width: 480px) {
+  .new-order {
+    padding: 25px 20px;
+  }
+}
+.delete-order-btn {
+  padding: 7px 12px;
+  border: 1px solid #753c49;
+  border-radius: 8px;
+  background: #382027;
+  color: #ff9aa8;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.delete-order-btn:hover {
+  background: #572832;
+  border-color: #ff9aa8;
+}
+.clickable-row {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.clickable-row:hover {
+  background-color: rgba(193, 122, 185, 0.08);
+}

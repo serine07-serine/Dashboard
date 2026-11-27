@@ -1,0 +1,245 @@
+ /* ===== GLOBAL RESET ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, Arial, Helvetica, sans-serif;
+}
+
+/* ===== PAGE RESET ===== */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  text-align: left;
+}
+
+/* ===== SCROLLBAR ===== */
+html:has(.Products.dark) {
+  background: #100b18;
+  scrollbar-color: #40304f #100b18;
+}
+
+html:has(.Products.light) {
+  background: #f1edf2;
+  scrollbar-color: #e0d5e2 #f1edf2;
+}
+
+/* ===== DARK THEME ===== */
+.Products.dark {
+  --background: #100b18;
+  --panel: #191222;
+  --main-bg: #1c1428;
+  --card: #251a33;
+
+  --text: #f5f0fa;
+  --muted: #b5a8c2;
+  --border: #40304f;
+
+  --accent: #c17ab9;
+  --accent-soft: #684568;
+  --accent-dark: #a05b9b;
+  --hover: #30213e;
+
+  background-color: var(--background);
+  color: var(--text);
+}
+/* ===== LIGHT THEME ===== */
+.Products.light {
+  --background: #f1edf2;
+  --panel: #fefefe;
+  --main-bg: #f1f0f2;
+  --card: #fffefe;
+
+  --text: #29232c;
+  --muted: #575059;
+  --border: #e0d5e2;
+
+  --accent: #985c9b;
+  --accent-dark: #77417c;
+  --accent-soft: #e1d8e2;
+  --hover: #f2e8f4;
+}
+
+/* ===== PRODUCTS PAGE ===== */
+.Products {
+  min-height: 100vh;
+  width: 100%;
+  padding: 30px;
+  background-color: var(--background);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== PAGE HEADER ===== */
+.bar {
+  width: 100%;
+  min-height: 72px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 4px;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bar h1 {
+  color: var(--text);
+  font-size: 26px;
+  margin: 0;
+}
+
+/* ===== ADD PRODUCT BUTTON ===== */
+.add-product {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.add-product:hover {
+  border-color: var(--accent);
+  background: var(--hover);
+}
+/* ===== PRODUCTS TABLE ===== */
+
+.Products-table {
+  width: 100%;
+  margin-top: 30px;
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.Products-table table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.Products-table th {
+  padding: 18px 22px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.Products-table td {
+  padding: 18px 22px;
+  color: var(--text);
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.Products-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.Products-table tbody tr:hover {
+  background: var(--hover);
+}
+
+.Products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+/* ===== ADD PRODUCT MODAL ===== */
+
+.add-new-product {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.65);
+}
+
+.new-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--text);
+}
+
+.new-product h2 {
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.new-product input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background: var(--card);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.new-product input:focus {
+  border-color: var(--accent);
+}
+
+.new-product input::placeholder {
+  color: var(--muted);
+}
+
+.confirm-product {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent-dark);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.confirm-product:hover {
+  background: var(--accent);
+}
+
+.close-product-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.close-product-btn:hover {
+  color: var(--accent);
+}
+
+.no-products {
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
